@@ -383,6 +383,8 @@ export function setup(api) {
     segmentFinished = false;
     boundaryLocked = false;
     update();
+    // A paused seek can be the last event before a reload.
+    if (ready && audio.paused) hooks.save();
   };
   audio.ontimeupdate = () => {
     account();

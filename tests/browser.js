@@ -69,7 +69,10 @@ for (const name of (process.env.ENGINES || "chromium,firefox,webkit").split(
     await click("#done");
     await page.selectOption("#rate", "2");
     await click("#forward");
-    await page.waitForTimeout(200);
+    await page.waitForFunction(() => {
+      const audio = document.querySelector("#audio");
+      return !audio.seeking && audio.currentTime > 4;
+    });
     await page.reload();
     await ready();
     await page.waitForFunction(
@@ -185,7 +188,11 @@ for (const name of (process.env.ENGINES || "chromium,firefox,webkit").split(
     await fields.nth(0).fill("My class");
     await fields.nth(1).fill("Lesson");
     await fields.nth(3).fill("<b>Test</b>");
-    await fields.nth(4).setInputFiles("site/example/intro.wav");
+    await fields.nth(4).setInputFiles({
+      name: "intro.wav",
+      mimeType: "audio/wav",
+      buffer: await readFile("site/example/intro.wav"),
+    });
     await fields.nth(5).setInputFiles({
       name: "a.srt",
       mimeType: "text/plain",
@@ -197,7 +204,12 @@ for (const name of (process.env.ENGINES || "chromium,firefox,webkit").split(
       ),
     });
     await click("#panel .primary");
-    await page.waitForSelector("#dialog:not([open])", { state: "attached" });
+    await page.waitForFunction(() => {
+      const dialog = document.querySelector("#dialog");
+      const toast = dialog.querySelector("#toast:not([hidden])");
+      if (dialog.open && toast) throw Error(toast.textContent);
+      return !dialog.open;
+    });
     const limited =
       name === "webkit" &&
       process.platform === "win32" &&
