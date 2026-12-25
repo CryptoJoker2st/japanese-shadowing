@@ -22,4 +22,11 @@ jobs:
       - run: npm run build
       - run: npm run offline
       - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Provide an audio output for headless Firefox
+        run: |
+          sudo apt-get install --no-install-recommends -y pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=shadowing
+          pactl set-default-sink shadowing
+          pactl list short sinks
       - run: npm run e2e

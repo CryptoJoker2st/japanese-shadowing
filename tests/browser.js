@@ -339,6 +339,7 @@ for (const name of (process.env.ENGINES || "chromium,firefox,webkit").split(
               seeking: a?.seeking,
               readyState: a?.readyState,
               errorCode: a?.error?.code,
+              errorMessage: a?.error?.message,
               paused: a?.paused,
               dialog: document.querySelector("#dialog")?.open,
               submitting: document.querySelector("#panel .primary")?.disabled,
