@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' blob:; media-src 'self' blob:; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
+<title>Japanese Shadowing</title><link rel="stylesheet" href="./studio.css"><link rel="icon" href="./mark.svg">
+<script defer src="./start.js"></script></head>
+<body>
+<header>
+<button id="menu" data-icon="menu" data-tip="library"></button>
+<div class="brand"><img src="./mark.svg" width="34" height="34" alt="">Shadowing</div>
+<nav><button id="home" class="selected" data-icon="wave" data-i="practice"></button><button id="stats" data-icon="chart" data-i="study"></button></nav>
+<div class="spacer"></div>
+<select id="lang" data-tip="lang"><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="en">EN</option></select>
+<button id="help" data-icon="keys" data-tip="help"></button><button id="theme" data-icon="moon" data-tip="theme"></button>
+</header>
+<div id="shell">
+<aside id="side">
+<div class="row"><h2 data-i="library"></h2><span class="spacer"></span><button id="exportCourse" data-icon="download" data-tip="exportCourse"></button><button id="hideMenu" data-icon="x" data-tip="close"></button></div>
+<select id="course" data-tip="course"></select>
+<div class="row"><small id="progressLabel"></small><div class="spacer"></div><small id="percent"></small></div><progress aria-labelledby="progressLabel" id="progress" max="1" value="0"></progress>
+<div class="row"><label class="search"><span data-icon="search"></span><input type="search" id="search" data-tip="search"></label><button id="filter" data-icon="filter" data-tip="filter"></button></div>
+<div id="filters" hidden><select id="chapter" data-tip="chapter"></select><select id="topic" data-tip="topic"></select><select id="status" data-tip="status"></select></div>
+<div id="list"></div>
+<button class="primary" id="add" data-icon="plus" data-i="add"></button>
+<small class="center" data-icon="lock" data-i="local"></small>
+</aside>
+<button id="shade" data-tip="close" hidden></button>
+<main><div id="work">
+<div class="row crumb"><span id="trail"></span><span> / </span><span id="section"></span></div>
+<div class="row headline"><h1 id="title" lang="ja" tabindex="-1" data-i="loading"></h1><span class="spacer"></span><button id="star" data-icon="star" data-tip="star"></button><button id="done" data-icon="check" data-i="complete"></button></div>
+<div class="row modes" id="modes"><button data-mode="shadow" data-icon="wave" data-i="shadow"></button><button data-mode="listen" data-icon="phones" data-i="listen"></button><button data-mode="read" data-icon="book" data-i="read"></button></div>
+<section id="player">
+<audio id="audio" preload="metadata"></audio><audio id="take"></audio>
+<div class="wavebox"><canvas id="wave" aria-hidden="true"></canvas><input type="range" id="seek" data-tip="seek" min="0" max="1" value="0" step=".001"></div>
+<div class="row times"><span id="elapsed">0:00</span><span id="notice" role="status"></span><span id="duration">–:––</span></div>
+<div class="controls">
+<div class="row options"><select id="rate" data-tip="rate"></select><select id="policy" data-tip="policy"><option value="single" data-i="single"></option><option value="loop" data-i="loop"></option><option value="auto" data-i="auto"></option></select></div>
+<div class="row transport"><button data-icon="prev" id="prev" data-tip="prev"></button><button id="back" data-icon="back" data-tip="back"></button><button id="play" data-icon="play" data-tip="play"></button><button id="forward" data-icon="forward" data-tip="forward"></button><button data-icon="next" id="next" data-tip="next"></button></div>
+<div class="row tools"><button id="ab" data-icon="loop" data-tip="ab">A–B</button><button id="record" data-icon="mic" data-i="record"></button></div>
+</div>
+<div id="rangeBar" class="row" hidden><button id="a" data-tip="pointA">A</button><button id="b" data-tip="pointB">B</button><button id="clear" data-tip="clear" data-icon="x"></button></div>
+<div class="row" id="review" hidden><button id="mine" data-i="mine" data-icon="play"></button><button id="compare" data-i="compare"></button><small data-i="private"></small></div>
+</section>
+<div class="row bar"><h2 data-i="transcript"></h2><div class="spacer"></div><button id="refs" data-i="refs" data-icon="book"></button><button id="edit" data-i="edit" data-icon="edit"></button></div>
+<div class="row toggles"><button id="text" data-i="text"></button><button id="kana" data-i="kana"></button><button id="translation" data-i="translation"></button><span class="spacer"></span><button id="newLine" data-i="newLine" data-icon="plus"></button></div>
+<div id="lines"></div>
+</div></main></div>
+<dialog id="dialog" aria-labelledby="modalTitle"><div class="row modalTitle"><h2 id="modalTitle"></h2><div class="spacer"></div><button id="close" data-tip="close" data-icon="x"></button></div><div id="panel"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

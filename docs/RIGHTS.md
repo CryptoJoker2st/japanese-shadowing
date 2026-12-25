@@ -1,0 +1,16 @@
+# Release review and content permissions
+
+## Interview course
+
+The publisher has confirmed permission to distribute this specific interview course through the public repository and GitHub Pages. The 55 audio recordings, 66 scanned pages, original texts and translations under `site/catalog/` are excluded from the MIT license. Rights remain with their respective holders. This release grants no separate permission to republish or relicense the course. Obtain appropriate permission before redistributing the materials.
+
+## Example terms
+To the extent the maintainer controls the relevant rights, recipients may copy, modify and redistribute the two example WAV files, example course JSON and demo screenshots with Japanese Shadowing, its forks and documentation, retaining this notice. No warranty, endorsement or rights in other materials are granted. The MIT code grant is separate.
+
+- The Japanese exercises and Chinese translations in `site/example/course.json` were written for this project. Two Sound-generated Japanese takes using a fictional voice were reviewed and trimmed. Mispronounced passages were excluded. The short greeting and study/work sentences were combined, then two phrase excerpts were cut from that speech. The distributed versions are mono PCM, 24 kHz. The examples are synthetic practice aids, with some audible variation in voice. A native-speaker check before educational release is advisable.
+- The screenshots show only these exercises in a fresh test profile. The logo and interface icons were drawn in SVG for this application. No external image, font, audio or textbook host is needed.
+- Only the authorized course files are included from the earlier archive. The original ZIP, legacy HTML, temporary audio fragments, private deployment configuration, raw generated takes and voice state are excluded.
+- The supplied archive did not include the original Git object database. Treat the original repository, old deployments, Git LFS, caches, forks and old release artifacts as unaudited. The public repository starts from a reviewed snapshot with no inherited Git history.
+- The app requests same-origin static code and course materials. It has no analytics, account, cloud sync or runtime dependencies. HTTPS hosting still exposes ordinary request metadata such as IP and browser to the hosting provider. Each same-origin script can potentially access browser storage. Use a dedicated, trusted origin. Pages projects sharing a hostname also share storage.
+- User files and edits live in IndexedDB. Settings, saved positions, history and daily totals use localStorage. MediaRecorder starts on explicit action. Microphone tracks stop on stop, track change or page exit. Each track's latest take stays in memory until replaced or the tab reloads. Browsers can evict data. Clearing site data removes the local library and activity. Back up media separately. Exported JSON may contain private text, filenames and timestamps. Never commit exports.
+- Import paths are filenames, never fetched URLs. Markup is displayed as text. Input is validated, timestamps are checked and local PDF viewing uses the browser. Open only trusted documents. A host CSP and build allowlist reduce exposure. No automated scan proves ownership, absence of secrets or comprehensive security.

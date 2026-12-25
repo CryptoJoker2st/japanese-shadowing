@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "id": "starter",
+  "title": "日本語の面接",
+  "tracks": [
+    {
+      "id": "intro",
+      "chapter": "01　自己紹介",
+      "topic": "面接",
+      "title": "はじめての自己紹介",
+      "audio": "intro.wav",
+      "lines": [
+        {
+          "start": 0,
+          "end": 1.6,
+          "text": "はじめまして。",
+          "kana": "はじめまして。",
+          "translation": "初次见面。"
+        },
+        {
+          "start": 1.6,
+          "end": 6.1,
+          "text": "大学では、地域の観光について学びました。",
+          "kana": "だいがくでは、ちいきのかんこうについてまなびました。",
+          "translation": "我在大学学习了地方旅游相关的知识。"
+        },
+        {
+          "start": 6.1,
+          "end": 10.4,
+          "text": "週末は、駅の案内所で働いています。",
+          "kana": "しゅうまつは、えきのあんないじょではたらいています。",
+          "translation": "周末我在车站的问讯处工作。"
+        }
+      ]
+    },
+    {
+      "id": "phrases",
+      "chapter": "02　フレーズ",
+      "topic": "表現",
+      "title": "話題を切り出す「は」",
+      "audio": "phrases.wav",
+      "lines": [
+        {
+          "start": 0,
+          "end": 1.72,
+          "text": "大学では",
+          "kana": "だいがくでは",
+          "translation": "在大学里……"
+        },
+        {
+          "start": 1.72,
+          "end": 3.44,
+          "text": "週末は",
+          "kana": "しゅうまつは",
+          "translation": "每到周末……"
+        }
+      ]
+    }
+  ]
+}

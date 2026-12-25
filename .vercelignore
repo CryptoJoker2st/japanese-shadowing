@@ -1,0 +1,17 @@
+.local/
+.private/
+site/local-library.svg
+.tools/
+.env*
+node_modules/
+dist/
+tests/
+docs/
+*.zip
+*.dat
+*.pdf
+*.mp3
+*.jpg
+!site/catalog/audio/*.mp3
+!site/catalog/pages/*.jpg
+.vercel/
