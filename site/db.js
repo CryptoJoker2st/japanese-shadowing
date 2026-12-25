@@ -30,16 +30,19 @@ export async function get(store, key = undefined) {
 }
 export async function putCourse(course, files = []) {
   if (!connection) throw Error("storage");
-  // Some WebKit ports cannot persist File objects in IndexedDB.
+  // Small file imports should not depend on the browser retaining a file
+  // handle through the transaction. Bound the extra memory for bulk imports.
   const entries = [];
+  let byteBudget = 8e6;
   for (const f of files) {
-    if (!window.AudioContext && f.size <= 8e6)
+    if (f.size <= byteBudget) {
+      byteBudget -= f.size;
       entries.push({
         bytes: await f.arrayBuffer(),
         name: f.name,
         type: f.type,
       });
-    else entries.push(f);
+    } else entries.push(f);
   }
   const tx = connection.transaction(["courses", "files"], "readwrite");
   const done = new Promise((resolve, reject) => {

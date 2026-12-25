@@ -12,13 +12,13 @@ for (const name of (process.env.ENGINES || "chromium,firefox,webkit").split(
   ",",
 )) {
   const engine = { chromium, firefox, webkit, msedge: chromium }[name];
-  let browser;
+  let browser, page;
   try {
     browser = await engine.launch({
       channel: name === "msedge" ? "msedge" : undefined,
       timeout: 16000,
     });
-    const page = await browser.newPage({
+    page = await browser.newPage({
       viewport: { width: 1440, height: 970 },
       locale: "zh-CN",
       colorScheme: "light",
@@ -67,8 +67,7 @@ for (const name of (process.env.ENGINES || "chromium,firefox,webkit").split(
     await click("#play");
     await click("#star");
     await click("#done");
-    await page.selectOption("#rate", "2");
-    await click("#forward");
+    await page.locator("#forward").press("Enter");
     await page.waitForFunction(() => {
       const audio = document.querySelector("#audio");
       return !audio.seeking && audio.currentTime > 4;
@@ -79,6 +78,12 @@ for (const name of (process.env.ENGINES || "chromium,firefox,webkit").split(
       () => document.querySelector("audio").currentTime > 4,
     );
     assert.equal(await page.getAttribute("#star", "aria-pressed"), "true");
+    await page.selectOption("#rate", "2");
+    assert.equal(
+      await page.locator("#audio").evaluate((a) => a.playbackRate),
+      2,
+    );
+    await page.selectOption("#rate", "1");
     await click("[data-mode=listen]");
     assert.equal(await page.locator("article").count(), 0);
     await click("[data-mode=read]");
@@ -203,7 +208,7 @@ for (const name of (process.env.ENGINES || "chromium,firefox,webkit").split(
         ),
       ),
     });
-    await click("#panel .primary");
+    await page.locator("#panel .primary").press("Enter");
     await page.waitForFunction(() => {
       const dialog = document.querySelector("#dialog");
       const toast = dialog.querySelector("#toast:not([hidden])");
@@ -324,6 +329,25 @@ for (const name of (process.env.ENGINES || "chromium,firefox,webkit").split(
   } catch (e) {
     failed = true;
     console.error(name, e.message, e.stack?.split("\n").slice(-2));
+    if (page && !page.isClosed())
+      console.error(
+        await page
+          .evaluate(() => {
+            const a = document.querySelector("#audio");
+            return JSON.stringify({
+              currentTime: a?.currentTime,
+              seeking: a?.seeking,
+              readyState: a?.readyState,
+              errorCode: a?.error?.code,
+              paused: a?.paused,
+              dialog: document.querySelector("#dialog")?.open,
+              submitting: document.querySelector("#panel .primary")?.disabled,
+              toast: document.querySelector("#toast")?.textContent,
+              focused: document.activeElement?.tagName,
+            });
+          })
+          .catch(() => "Page closed"),
+      );
   } finally {
     await browser?.close();
   }
